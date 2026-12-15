@@ -1,0 +1,170 @@
+{
+  "proje": "KOBI Online Randevu Sistemi Bulut Mimarisi",
+  "kural_notu": "Sahte/ornek yapilandirma verisidir; gercek kisisel veri veya gizli anahtar icermez.",
+  "bilesenler": [
+    {
+      "id": "yuk_dengeleyici",
+      "ad": "Yuk Dengeleyici",
+      "kisisel_veri_tutar": false,
+      "bolge": "eu-central-1",
+      "bulut_karsiliklari": {
+        "aws": {
+          "urun": "Elastic Load Balancing (ALB)",
+          "resmi_kaynak": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/",
+          "erisim_tarihi": "2026-12-15"
+        },
+        "azure": {
+          "urun": "Azure Application Gateway",
+          "resmi_kaynak": "https://learn.microsoft.com/en-us/azure/application-gateway/",
+          "erisim_tarihi": "2026-12-15"
+        },
+        "google_cloud": {
+          "urun": "Cloud Load Balancing",
+          "resmi_kaynak": "https://cloud.google.com/load-balancing/docs",
+          "erisim_tarihi": "2026-12-15"
+        }
+      }
+    },
+    {
+      "id": "web_sunucusu",
+      "ad": "Web Sunucusu (Randevu API)",
+      "kisisel_veri_tutar": false,
+      "bolge": "eu-central-1",
+      "bulut_karsiliklari": {
+        "aws": {
+          "urun": "Amazon EC2 / AWS App Runner",
+          "resmi_kaynak": "https://docs.aws.amazon.com/ec2/",
+          "erisim_tarihi": "2026-12-15"
+        },
+        "azure": {
+          "urun": "Azure App Service",
+          "resmi_kaynak": "https://learn.microsoft.com/en-us/azure/app-service/",
+          "erisim_tarihi": "2026-12-15"
+        },
+        "google_cloud": {
+          "urun": "Cloud Run",
+          "resmi_kaynak": "https://cloud.google.com/run/docs",
+          "erisim_tarihi": "2026-12-15"
+        }
+      }
+    },
+    {
+      "id": "veritabani",
+      "ad": "Veritabani (Randevu ve Musteri Kayitlari)",
+      "kisisel_veri_tutar": true,
+      "bolge": "us-east-1",
+      "bulut_karsiliklari": {
+        "aws": {
+          "urun": "Amazon RDS",
+          "resmi_kaynak": "https://docs.aws.amazon.com/rds/",
+          "erisim_tarihi": "2026-12-15"
+        },
+        "azure": {
+          "urun": "Azure Database for PostgreSQL",
+          "resmi_kaynak": "https://learn.microsoft.com/en-us/azure/postgresql/",
+          "erisim_tarihi": "2026-12-15"
+        },
+        "google_cloud": {
+          "urun": "Cloud SQL",
+          "resmi_kaynak": "https://cloud.google.com/sql/docs",
+          "erisim_tarihi": "2026-12-15"
+        }
+      }
+    },
+    {
+      "id": "depolama",
+      "ad": "Nesne Depolama (Fis ve Dekontlar)",
+      "kisisel_veri_tutar": true,
+      "bolge": "eu-west-1",
+      "bulut_karsiliklari": {
+        "aws": {
+          "urun": "Amazon S3",
+          "resmi_kaynak": "https://docs.aws.amazon.com/s3/",
+          "erisim_tarihi": "2026-12-15"
+        },
+        "azure": {
+          "urun": "Azure Blob Storage",
+          "resmi_kaynak": "https://learn.microsoft.com/en-us/azure/storage/blobs/",
+          "erisim_tarihi": "2026-12-15"
+        },
+        "google_cloud": {
+          "urun": "Cloud Storage",
+          "resmi_kaynak": "https://cloud.google.com/storage/docs",
+          "erisim_tarihi": "2026-12-15"
+        }
+      }
+    },
+    {
+      "id": "yz_servisi",
+      "ad": "YZ Servisi (Randevu Asistani)",
+      "kisisel_veri_tutar": false,
+      "bolge": "eu-central-1",
+      "bulut_karsiliklari": {
+        "aws": {
+          "urun": "Amazon Bedrock",
+          "resmi_kaynak": "https://docs.aws.amazon.com/bedrock/",
+          "erisim_tarihi": "2026-12-15"
+        },
+        "azure": {
+          "urun": "Azure OpenAI Service",
+          "resmi_kaynak": "https://learn.microsoft.com/en-us/azure/ai-services/openai/",
+          "erisim_tarihi": "2026-12-15"
+        },
+        "google_cloud": {
+          "urun": "Vertex AI",
+          "resmi_kaynak": "https://cloud.google.com/vertex-ai/docs",
+          "erisim_tarihi": "2026-12-15"
+        }
+      }
+    },
+    {
+      "id": "yedek",
+      "ad": "Yedekleme Servisi",
+      "kisisel_veri_tutar": true,
+      "bolge": "eu-central-1",
+      "bulut_karsiliklari": {
+        "aws": {
+          "urun": "AWS Backup",
+          "resmi_kaynak": "https://docs.aws.amazon.com/backup/",
+          "erisim_tarihi": "2026-12-15"
+        },
+        "azure": {
+          "urun": "Azure Backup",
+          "resmi_kaynak": "https://learn.microsoft.com/en-us/azure/backup/",
+          "erisim_tarihi": "2026-12-15"
+        },
+        "google_cloud": {
+          "urun": "Backup and DR Service",
+          "resmi_kaynak": "https://cloud.google.com/backup-disaster-recovery/docs",
+          "erisim_tarihi": "2026-12-15"
+        }
+      }
+    }
+  ],
+  "baglantilar": [
+    [
+      "yuk_dengeleyici",
+      "web_sunucusu"
+    ],
+    [
+      "web_sunucusu",
+      "veritabani"
+    ],
+    [
+      "web_sunucusu",
+      "depolama"
+    ],
+    [
+      "web_sunucusu",
+      "yz_servisi"
+    ],
+    [
+      "veritabani",
+      "yedek"
+    ],
+    [
+      "depolama",
+      "yedek"
+    ]
+  ]
+}
